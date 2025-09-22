@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب منتج</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-box {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-box label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .form-box input, .form-box select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .form-box button {
+      width: 100%;
+      background: black;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .form-box button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>🛒 أطلب الآن</h2>
+    <form id="orderForm">
+      <label>الاسم الكامل</label>
+      <input type="text" name="name" required>
+
+      <label>العنوان</label>
+      <input type="text" name="address" required>
+
+      <label>الهاتف</label>
+      <input type="text" name="phone" required>
+
+      <label>الولاية</label>
+      <select name="wilaya" required>
+        <option value="">اختر ولايتك</option>
+        <option>الجزائر</option>
+        <option>وهران</option>
+        <option>قسنطينة</option>
+        <option>سطيف</option>
+        <option>عنابة</option>
+      </select>
+
+      <button type="submit">أكمل عملية الشراء – DA 6,500</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      fetch("https://script.google.com/macros/s/AKfycbyck3GUxFKb_OU-fpG0pMejXSsbxdnSfxelqzbI8Ran6-72-U_0ZW08zSgS6Zb59XvU/exec", { 
+        method: "POST",
+        body: JSON.stringify({
+          name: this.name.value,
+          address: this.address.value,
+          phone: this.phone.value,
+          city: this.wilaya.value,
+          price: "6500"
+        }),
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+      .then(response => response.text())
+      .then(data => {
+        alert(data);
+        document.getElementById("orderForm").reset();
+      })
+      .catch(error => {
+        alert("❌ حدث خطأ، حاول مرة أخرى");
+        console.error(error);
+      });
+    });
+  </script>
+
+</body>
+</html>
